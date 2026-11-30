@@ -1,0 +1,1837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Birthday Surprise 🎂</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Quicksand -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            font-family: 'Quicksand', 'Arial Rounded MT Bold', 'Chalkboard SE', 'Trebuchet MS', 'Comic Sans MS', ui-rounded, system-ui, -apple-system, sans-serif;
+            background-color: #ffd1dc;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+            color: #0f172a;
+        }
+
+        body {
+            font-family: 'Arial Rounded MT Bold', 'Quicksand', 'Comic Sans MS', 'Chalkboard SE', ui-rounded, 'Trebuchet MS', sans-serif;
+            background-color: #ffd1dc;
+            min-height: 100vh;
+            margin: 0;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        /* Ensure all enabled inputs are explicitly selectable, editable, and focusable */
+        input[type="text"],
+        input[type="password"],
+        input[type="tel"],
+        input[type="number"] {
+            user-select: text !important;
+            -webkit-user-select: text !important;
+            touch-action: manipulation;
+            font-family: 'Arial Rounded MT Bold', 'Quicksand', 'Comic Sans MS', 'Chalkboard SE', ui-rounded, 'Trebuchet MS', sans-serif;
+        }
+
+        main {
+            width: 100%;
+            max-width: 24rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-top: auto;
+            margin-bottom: auto;
+            z-index: 10;
+            padding-left: 0.5rem;
+            padding-right: 0.5rem;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .stage-section {
+            width: 100%;
+        }
+
+        /* Ensure all enabled inputs are explicitly selectable, editable, and focusable */
+        input,
+        input[type="text"],
+        input[type="password"],
+        input[type="tel"],
+        input[type="number"] {
+            user-select: text !important;
+            -webkit-user-select: text !important;
+            touch-action: manipulation;
+            pointer-events: auto !important;
+            font-family: 'Quicksand', 'Arial Rounded MT Bold', 'Chalkboard SE', 'Trebuchet MS', 'Comic Sans MS', ui-rounded, system-ui, -apple-system, sans-serif;
+        }
+
+        .btn-navy {
+            background-color: #1e293b;
+            color: #ffffff;
+            border: none;
+            border-radius: 9999px;
+            box-shadow: 0 8px 20px -4px rgba(30, 41, 59, 0.35);
+            transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+            cursor: pointer;
+            touch-action: manipulation;
+            pointer-events: auto;
+        }
+        .btn-navy:hover {
+            background-color: #0f172a;
+        }
+        .btn-navy:active {
+            transform: scale(0.96);
+            box-shadow: 0 4px 10px -2px rgba(30, 41, 59, 0.3);
+        }
+
+        .btn-white {
+            background-color: #ffffff;
+            color: #1e293b;
+            border: none;
+            border-radius: 9999px;
+            box-shadow: 0 8px 20px -4px rgba(148, 163, 184, 0.28);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            cursor: pointer;
+            touch-action: manipulation;
+            pointer-events: auto;
+        }
+        .btn-white:active {
+            transform: scale(0.96);
+        }
+
+        .pill-input {
+            background-color: #ffffff;
+            box-shadow: 0 8px 20px -4px rgba(148, 163, 184, 0.28);
+        }
+
+        /* Fallback styling so layout and modals stay intact even if external CDN fails */
+        main {
+            width: 100%;
+            max-width: 24rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-top: auto;
+            margin-bottom: auto;
+            z-index: 10;
+            padding-left: 0.5rem;
+            padding-right: 0.5rem;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        #full-modal-overlay,
+        #crop-modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Smooth 2s opacity-only unveil with zero layout movement */
+        .unveil-fade-in {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 2s ease-in-out, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .unveil-fade-in.is-visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .unveil-fade-out {
+            opacity: 1;
+            transition: opacity 1.2s ease-in-out;
+        }
+        .unveil-fade-out.is-faded-out {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Stage 4 Rank Cards - Item-specific fixed colors regardless of drag position */
+        .card-ella {
+            background: linear-gradient(135deg, #ffe4ec 0%, #fff0f5 100%);
+            border: 3px solid #f48fb1;
+            box-shadow: 0 8px 18px -4px rgba(244, 143, 177, 0.3);
+        }
+        .card-jackie {
+            background: linear-gradient(135deg, #e3f2fd 0%, #f0f9ff 100%);
+            border: 3px solid #90caf9;
+            box-shadow: 0 8px 18px -4px rgba(144, 202, 249, 0.3);
+        }
+        .card-ammi-wonni {
+            background: linear-gradient(135deg, #fef08a 0%, #fef9c3 100%);
+            border: 3px solid #fde047;
+            box-shadow: 0 8px 18px -4px rgba(253, 224, 71, 0.35);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.92); opacity: 0; }
+            75% { transform: scale(1.02); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+
+        @keyframes pinataHit {
+            0% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.2) rotate(-12deg); }
+            50% { transform: scale(0.92) rotate(12deg); }
+            75% { transform: scale(1.08) rotate(-5deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+
+        @keyframes heartFloat {
+            0% { transform: translateY(0) scale(0.85); opacity: 1; }
+            100% { transform: translateY(-65px) scale(1.3); opacity: 0; }
+        }
+
+        @keyframes gentleSway {
+            0%, 100% { transform: rotate(-2deg); }
+            50% { transform: rotate(3deg); }
+        }
+
+        .animate-pop { animation: popIn 0.28s ease-out forwards; }
+        .animate-shake { animation: shake 0.35s ease-in-out; }
+        .animate-pinata { animation: pinataHit 0.2s ease-out; }
+        .animate-bouquet {
+            transform-origin: 155px 125px;
+            animation: gentleSway 2.4s ease-in-out infinite;
+        }
+
+        .draggable-item {
+            transition: box-shadow 0.15s ease, opacity 0.15s ease;
+        }
+        .draggable-item.dragging-active {
+            opacity: 0.95;
+            box-shadow: 0 16px 32px -4px rgba(30, 41, 59, 0.35);
+            z-index: 30;
+            position: relative;
+        }
+        .drag-handle {
+            touch-action: none;
+            cursor: grab;
+        }
+        .drag-handle:active {
+            cursor: grabbing;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-between p-4 min-h-screen text-slate-900 overflow-x-hidden">
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="w-full max-w-sm flex flex-col items-center text-center my-auto z-10 px-2">
+
+        <!-- STAGE 1: PASSWORD ENTRY -->
+        <section id="stage-1" class="stage-section w-full animate-pop flex flex-col items-center py-6">
+            <h1 class="text-3xl md:text-4xl font-bold text-slate-800 mb-8 tracking-tight">
+                Enter the password
+            </h1>
+
+            <form id="stage1-form" action="javascript:void(0);" class="w-full flex flex-col items-center space-y-7">
+                <div class="w-full relative z-20">
+                    <input
+                        type="text"
+                        id="password-input"
+                        inputmode="numeric"
+                        autocomplete="off"
+                        autocorrect="off"
+                        autocapitalize="off"
+                        spellcheck="false"
+                        maxlength="10"
+                        placeholder="••••"
+                        aria-label="Enter password"
+                        class="pill-input w-full py-4 px-6 text-center text-2xl font-bold rounded-full border-2 border-white focus:border-pink-400 focus:outline-none focus:ring-4 focus:ring-pink-300 transition text-slate-800 placeholder-slate-300 tracking-widest"
+                    >
+                </div>
+
+                <button
+                    type="submit"
+                    id="unlock-btn"
+                    class="btn-navy w-48 py-4 rounded-full text-xl font-bold tracking-wide z-20"
+                >
+                    Unlock
+                </button>
+            </form>
+        </section>
+
+        <!-- STAGE 2: BURRRDAY CHECK -->
+        <section id="stage-2" class="stage-section w-full hidden animate-pop flex flex-col items-center py-6">
+            <h1 class="text-3xl md:text-4xl font-bold text-slate-800 mb-10 leading-snug">
+                is it your burrrday<br>today? 🐱
+            </h1>
+
+            <div class="flex flex-col gap-4 w-full mb-4">
+                <button
+                    type="button"
+                    id="stage2-yes-btn"
+                    class="btn-white w-full py-4 rounded-full text-xl font-bold text-slate-800"
+                >
+                    Yes
+                </button>
+                <button
+                    type="button"
+                    id="stage2-no-btn"
+                    class="btn-navy w-full py-4 rounded-full text-xl font-bold"
+                >
+                    No
+                </button>
+            </div>
+
+            <!-- Dynamic container for "access denied soz" -->
+            <div id="stage2-feedback" class="min-h-[44px] flex flex-wrap justify-center items-center gap-2 mt-4"></div>
+        </section>
+
+        <!-- STAGE 3: NAME CHECK (TWO STACKED LAYERS FOR ZERO-SHIFT 2s UNVEIL) -->
+        <section id="stage-3" class="stage-section w-full hidden animate-pop flex flex-col items-center py-6">
+            <h1 class="text-3xl md:text-4xl font-bold text-slate-800 mb-2 leading-tight">
+                What's your name?
+            </h1>
+
+            <!-- Relative container holding Layer A (Voice) and Layer B (Typing) in exact final layout space -->
+            <div class="relative w-full">
+                <!-- LAYER B (Typing Layer: defines exact final height, unveils over 2s in place) -->
+                <div id="stage3-layer-typing" class="unveil-fade-in w-full flex flex-col items-center">
+                    <div class="w-full h-11 flex items-center justify-center mb-6 select-none">
+                        <span id="stage3-emoji-write" class="text-4xl">✍️</span>
+                    </div>
+
+                    <div class="w-full flex flex-col items-center space-y-6">
+                        <input
+                            type="text"
+                            id="name-input"
+                            disabled
+                            autocomplete="off"
+                            autocorrect="off"
+                            spellcheck="false"
+                            placeholder="pls type"
+                            aria-label="Enter your name"
+                            class="pill-input w-full py-4 px-5 text-center text-sm md:text-base font-bold rounded-full border-2 border-white focus:border-pink-400 focus:outline-none focus:ring-4 focus:ring-pink-300 text-slate-800 placeholder-slate-400"
+                        >
+
+                        <button
+                            type="button"
+                            id="stage3-submit-btn"
+                            disabled
+                            class="btn-navy w-52 py-4 rounded-full text-xl font-bold flex items-center justify-center gap-2"
+                        >
+                            <span>Continue</span>
+                            <span class="text-base">➡️</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- LAYER A (Voice Layer: immediately visible at opacity 1, overlays identical emoji & input positions) -->
+                <div id="stage3-layer-voice" class="unveil-fade-out absolute inset-0 w-full flex flex-col items-center pointer-events-none z-10">
+                    <div class="w-full h-11 flex items-center justify-center mb-6 select-none">
+                        <span id="stage3-emoji-megaphone" class="text-4xl">📣</span>
+                    </div>
+
+                    <div class="w-full py-4 px-3 flex items-center justify-center">
+                        <p
+                            id="name-voice-caption"
+                            class="text-sm md:text-base font-bold text-slate-600 text-center select-none"
+                        >
+                            (speak clearly into mic - voice activated)
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="stage3-feedback" class="mt-4 min-h-[32px] font-bold text-lg text-red-600 transition-all duration-200"></div>
+        </section>
+
+        <!-- STAGE 4: GANGSTA-NESS HOLD & DRAG REORDER -->
+        <section id="stage-4" class="stage-section w-full hidden animate-pop flex flex-col items-center py-4">
+            <h1 class="text-2xl md:text-3xl font-bold text-slate-800 mb-2 leading-tight">
+                order the following by gangsta-ness
+            </h1>
+
+            <p class="text-xs md:text-sm text-slate-600 font-semibold mb-6 max-w-xs">
+                press and drag - most gangsta at the top
+            </p>
+
+            <ul id="reorder-list" class="w-full space-y-3 mb-6 text-left relative">
+                <!-- Populated dynamically by renderStage4List() -->
+            </ul>
+
+            <button
+                type="button"
+                id="stage4-check-btn"
+                class="btn-navy w-44 py-3.5 rounded-full text-xl font-bold flex items-center justify-center gap-2"
+            >
+                <span>Check</span>
+                <span class="text-base">✅</span>
+            </button>
+        </section>
+
+        <!-- STAGE 5: PHOTO & BIRTHDAY CAPTION -->
+        <section id="stage-5" class="stage-section w-full hidden animate-pop flex flex-col items-center py-2">
+            <!-- Framed Photo Card -->
+            <div class="w-full bg-white rounded-3xl p-2.5 shadow-xl border-4 border-white mb-6 relative">
+                <div class="w-full h-72 rounded-2xl overflow-hidden bg-pink-100 flex items-center justify-center relative">
+                    <img
+                        id="photo-preview"
+                        src="https://placehold.co/600x700/f9a8d4/ffffff?text=Your+Photo+Here+%F0%9F%93%B8"
+                        onerror="this.onerror=null;this.src='https://placehold.co/600x700/f9a8d4/ffffff?text=Happy+Birthday!';"
+                        alt="Birthday Photo"
+                        class="w-full h-full object-cover"
+                    >
+                </div>
+
+                <!-- Button to pick and persist a photo from device (removed once uploaded) -->
+                <label id="photo-upload-label" for="photo-upload" class="absolute bottom-4 right-4 bg-slate-900/80 hover:bg-slate-900 text-white font-bold text-xs py-2 px-3 rounded-full cursor-pointer transition active:scale-95">
+                    📷 Choose Photo
+                </label>
+                <input type="file" id="photo-upload" accept="image/*" class="hidden">
+            </div>
+
+            <h1 class="text-3xl md:text-4xl font-bold text-slate-900 mb-2 leading-tight">
+                Happy 28th birthday!!
+            </h1>
+
+            <p class="text-sm md:text-base font-semibold text-gray-400 mb-6">
+                aunty to some, baby girl to me
+            </p>
+
+            <button
+                type="button"
+                id="stage5-next-btn"
+                class="btn-navy w-full py-4 rounded-full text-xl font-bold flex items-center justify-center gap-2"
+            >
+                <span>present time!</span>
+                <span class="text-2xl">💝</span>
+            </button>
+        </section>
+
+        <!-- STAGE 6: PIÑATA TAP CHALLENGE (50 TAPS, NO PROGRESS BAR OR COUNTER) -->
+        <section id="stage-6" class="stage-section w-full hidden animate-pop flex flex-col items-center py-4">
+            <h1 class="text-2xl md:text-3xl font-bold text-slate-800 mb-3">
+                piñata your present to open
+            </h1>
+
+            <!-- Extra-Large Tappable Piñata Emoji -->
+            <div class="my-6 select-none relative flex items-center justify-center">
+                <button
+                    type="button"
+                    id="pinata-btn"
+                    aria-label="Tap piñata present"
+                    class="text-[13.5rem] sm:text-[15.5rem] leading-none bg-transparent border-0 p-1 cursor-pointer touch-manipulation focus:outline-none drop-shadow-md max-w-full overflow-visible"
+                >
+                    <span id="pinata-emoji" class="inline-block">💝</span>
+                </button>
+                <div id="heart-effects-container" class="absolute inset-0 pointer-events-none"></div>
+            </div>
+
+            <!-- Dynamic Speed & Countdown Text -->
+            <div id="pinata-feedback" class="min-h-[44px] flex items-center justify-center font-bold text-xl px-2"></div>
+        </section>
+
+        <!-- STAGE 7: ANIMATED STICK FIGURE & CATS FINALE -->
+        <section id="stage-7" class="stage-section w-full hidden animate-pop flex flex-col items-center py-2">
+            <h1 class="text-base md:text-lg font-bold text-slate-800 mb-3 leading-snug">
+                flowers for my love (pls appreciate - I am not good w computah)
+            </h1>
+
+            <!-- Vector Art Scene -->
+            <div class="w-full bg-gradient-to-b from-sky-100 to-pink-50 rounded-3xl p-3 border-4 border-white shadow-xl relative overflow-hidden mb-5">
+                <svg viewBox="0 0 400 245" class="w-full h-auto" role="img" aria-label="Stick figure boy giving flowers to stick figure girl with a bow and two cats">
+                    <!-- Soft Sun Glow & Meadow Ground -->
+                    <circle cx="200" cy="40" r="105" fill="#fef08a" opacity="0.35" />
+                    <ellipse cx="200" cy="228" rx="195" ry="26" fill="#bbf7d0" />
+
+                    <!-- Subtle Floating Hearts -->
+                    <g class="animate-pulse">
+                        <text x="184" y="60" font-size="16">💖</text>
+                        <text x="214" y="80" font-size="13">✨</text>
+                        <text x="152" y="84" font-size="14">💕</text>
+                    </g>
+
+                    <!-- STICK FIGURE BOY (CLEAN ROUND HEAD, NO HAIR) -->
+                    <g transform="translate(8, 0)">
+                        <!-- Head -->
+                        <circle cx="120" cy="85" r="18" fill="#ffffff" stroke="#1e293b" stroke-width="3.5" />
+                        <!-- Eyes & Happy Smile -->
+                        <circle cx="114" cy="83" r="2" fill="#1e293b" />
+                        <circle cx="125" cy="83" r="2" fill="#1e293b" />
+                        <path d="M114 91 Q120 97 126 91" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" />
+                        <!-- Body & Legs -->
+                        <line x1="120" y1="103" x2="120" y2="155" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round" />
+                        <line x1="120" y1="116" x2="100" y2="138" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round" />
+                        <line x1="120" y1="155" x2="106" y2="202" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round" />
+                        <line x1="120" y1="155" x2="134" y2="202" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round" />
+                        <!-- Extended Arm Holding Bouquet -->
+                        <line x1="120" y1="116" x2="155" y2="125" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round" />
+
+                        <!-- Bouquet of Flowers (gently swaying) -->
+                        <g class="animate-bouquet">
+                            <g transform="translate(152, 105)">
+                                <polygon points="10,25 25,0 -5,-5" fill="#fbcfe8" stroke="#f43f5e" stroke-width="1.5" />
+                                <path d="M8 22 Q12 28 5 32 M10 22 Q16 28 20 32" stroke="#e11d48" stroke-width="2" fill="none" />
+                                <circle cx="20" cy="-5" r="8.5" fill="#fb7185" />
+                                <circle cx="5" cy="-15" r="8.5" fill="#f43f5e" />
+                                <circle cx="-5" cy="-2" r="7.5" fill="#c084fc" />
+                                <circle cx="11" cy="-20" r="7.5" fill="#facc15" />
+                            </g>
+                        </g>
+                    </g>
+
+                    <!-- PRETTY STICK FIGURE GIRL WITH BOW 🎀 -->
+                    <g transform="translate(-8, 0)">
+                        <!-- Long Hair Strands -->
+                        <path d="M244 78 Q232 108 240 138" fill="none" stroke="#334155" stroke-width="3.5" stroke-linecap="round" />
+                        <path d="M276 78 Q288 108 280 138" fill="none" stroke="#334155" stroke-width="3.5" stroke-linecap="round" />
+                        <!-- Head -->
+                        <circle cx="260" cy="85" r="18" fill="#ffffff" stroke="#1e293b" stroke-width="3.5" />
+                        <!-- Bow Emoji 🎀 in Hair -->
+                        <text x="247" y="73" font-size="18">🎀</text>
+                        <!-- Pretty Eyes & Rosy Cheeks (no lash/brow lines) -->
+                        <circle cx="254" cy="83" r="2" fill="#1e293b" />
+                        <circle cx="266" cy="83" r="2" fill="#1e293b" />
+                        <circle cx="250" cy="88" r="2.5" fill="#fda4af" opacity="0.8" />
+                        <circle cx="270" cy="88" r="2.5" fill="#fda4af" opacity="0.8" />
+                        <path d="M255 91 Q260 97 265 91" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" />
+                        <!-- Cute Dress / Body -->
+                        <polygon points="260,104 244,154 276,154" fill="#f9a8d4" stroke="#1e293b" stroke-width="3" stroke-linejoin="round" />
+                        <!-- Arms -->
+                        <line x1="253" y1="116" x2="233" y2="132" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round" />
+                        <line x1="267" y1="116" x2="283" y2="136" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round" />
+                        <!-- Legs -->
+                        <line x1="253" y1="154" x2="248" y2="202" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round" />
+                        <line x1="267" y1="154" x2="272" y2="202" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round" />
+                    </g>
+
+                    <!-- CAT 1: GREY AND FLUFFY WITH WHITE PAWS (COMPLETELY STILL TAIL) -->
+                    <g transform="translate(26, 150)">
+                        <!-- Fluffy Tail (static, no animation) -->
+                        <path d="M58 40 Q74 24 68 13" fill="none" stroke="#94a3b8" stroke-width="9" stroke-linecap="round" />
+                        <!-- Fluffy Body & Ruff -->
+                        <ellipse cx="40" cy="40" rx="22" ry="16" fill="#94a3b8" />
+                        <circle cx="26" cy="36" r="11" fill="#f8fafc" />
+                        <!-- Fluffy Head -->
+                        <circle cx="23" cy="27" r="14" fill="#94a3b8" />
+                        <!-- Ears -->
+                        <polygon points="13,17 18,5 25,16" fill="#64748b" />
+                        <polygon points="24,16 30,5 35,17" fill="#64748b" />
+                        <!-- Face -->
+                        <circle cx="18" cy="26" r="1.7" fill="#0f172a" />
+                        <circle cx="27" cy="26" r="1.7" fill="#0f172a" />
+                        <circle cx="22.5" cy="29" r="1.4" fill="#f472b6" />
+                        <!-- White Paws -->
+                        <ellipse cx="23" cy="54" rx="4.5" ry="3.2" fill="#ffffff" stroke="#94a3b8" stroke-width="1" />
+                        <ellipse cx="36" cy="55" rx="4.5" ry="3.2" fill="#ffffff" stroke="#94a3b8" stroke-width="1" />
+                        <ellipse cx="51" cy="54" rx="4.5" ry="3.2" fill="#ffffff" stroke="#94a3b8" stroke-width="1" />
+                    </g>
+
+                    <!-- CAT 2: GREY & BROWN MILD STRIPE SHORTHAIR (COMPLETELY STILL TAIL) -->
+                    <g transform="translate(298, 150)">
+                        <!-- Still Shorthair Tail with mild stripe -->
+                        <path d="M52 42 Q68 44 63 28" fill="none" stroke="#8b7e74" stroke-width="4.5" stroke-linecap="round" />
+                        <path d="M61 41 L63 39 M64 35 L66 34" stroke="#57534e" stroke-width="2" stroke-linecap="round" opacity="0.7" />
+                        <!-- Sleek Shorthair Body -->
+                        <ellipse cx="35" cy="40" rx="20" ry="14" fill="#8b7e74" />
+                        <!-- Mild Grey & Brown Stripes -->
+                        <path d="M27 29 Q29 34 28 39 M34 27 Q36 33 35 39 M41 28 Q43 34 42 39 M47 31 Q48 35 47 39" stroke="#57534e" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.65" />
+                        <path d="M31 28 Q32 33 31 38 M38 28 Q39 33 38 38" stroke="#92400e" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.4" />
+                        <!-- Shorthair Head -->
+                        <circle cx="20" cy="28" r="12" fill="#8b7e74" />
+                        <!-- Mild Forehead Tabby Marks -->
+                        <path d="M18 19 L18 22 M20 18 L20 22 M22 19 L22 22" stroke="#57534e" stroke-width="1.3" stroke-linecap="round" opacity="0.65" />
+                        <!-- Ears -->
+                        <polygon points="11,18 15,8 20,18" fill="#6b625a" />
+                        <polygon points="22,18 26,8 31,18" fill="#6b625a" />
+                        <!-- Eyes & Nose -->
+                        <circle cx="16" cy="28" r="1.6" fill="#0f172a" />
+                        <circle cx="24" cy="28" r="1.6" fill="#0f172a" />
+                        <circle cx="20" cy="30.5" r="1.3" fill="#d6a29c" />
+                        <!-- Paws -->
+                        <ellipse cx="22" cy="53" rx="4" ry="3" fill="#786c63" />
+                        <ellipse cx="35" cy="54" rx="4" ry="3" fill="#786c63" />
+                    </g>
+                </svg>
+            </div>
+
+            <div class="flex flex-col gap-3 w-full mb-10">
+                <button
+                    type="button"
+                    id="stage7-fireworks-btn"
+                    class="btn-navy w-full py-3.5 rounded-full text-lg font-bold flex items-center justify-center gap-2"
+                >
+                    <span>fireworks!</span>
+                </button>
+                <p class="w-full py-2.5 text-center text-2xl md:text-3xl font-bold text-rose-600 tracking-wide">
+                    I love you
+                </p>
+            </div>
+
+            <!-- Bottom-Right Corner Button shifted up by 1 button size (~3.5rem) -->
+            <button
+                type="button"
+                id="stage7-next-stage8-btn"
+                class="btn-white fixed bottom-[-3.5rem] right-2 z-30 py-2 px-3 rounded-full text-[11px] sm:text-xs font-bold text-slate-800 border-2 border-pink-200 max-w-[190px] sm:max-w-[220px] text-right leading-tight shadow-md"
+            >
+                live photo of me picking your actual present
+            </button>
+        </section>
+
+        <!-- STAGE 8: LIVE PHOTO OF PICKING ACTUAL PRESENT -->
+        <section id="stage-8" class="stage-section w-full hidden animate-pop flex flex-col items-center py-2">
+            <h1 class="text-xl md:text-2xl font-bold text-slate-800 mb-4 leading-snug">
+                live photo of me picking your actual present
+            </h1>
+
+            <!-- Framed Photo Card -->
+            <div class="w-full bg-white rounded-3xl p-2.5 shadow-xl border-4 border-white mb-4 relative">
+                <div class="w-full h-80 rounded-2xl overflow-hidden bg-pink-100 flex items-center justify-center relative">
+                    <img
+                        id="stage8-photo-preview"
+                        src="https://placehold.co/600x700/f9a8d4/ffffff?text=Upload+Photo+Here+%F0%9F%93%B8"
+                        onerror="this.onerror=null;this.src='https://placehold.co/600x700/f9a8d4/ffffff?text=Present+Hunting!';"
+                        alt="Live Photo Picking Present"
+                        class="w-full h-full object-cover"
+                    >
+                </div>
+
+                <!-- Button to pick and persist a photo from device (removed once uploaded) -->
+                <label id="stage8-photo-upload-label" for="stage8-photo-upload" class="absolute bottom-4 right-4 bg-slate-900/80 hover:bg-slate-900 text-white font-bold text-xs py-2 px-3 rounded-full cursor-pointer transition active:scale-95">
+                    📷 Choose Photo
+                </label>
+                <input type="file" id="stage8-photo-upload" accept="image/*" class="hidden">
+            </div>
+        </section>
+
+    </main>
+
+    <div class="h-3"></div>
+
+    <!-- FIREWORKS OVERLAY CANVAS -->
+    <canvas id="fireworks-canvas" class="fixed inset-0 pointer-events-none z-40 hidden"></canvas>
+
+    <!-- CIRCULAR ZOOM & CROP MODAL FOR DISPLAY PICTURES -->
+    <div id="crop-modal-overlay" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-5 w-full max-w-xs shadow-2xl border-4 border-pink-200 flex flex-col items-center animate-pop">
+            <h3 class="text-xl font-bold text-slate-800 mb-1">Zoom & Crop Photo</h3>
+            <p class="text-xs font-semibold text-slate-500 mb-4">Drag to move • Slide to zoom</p>
+
+            <!-- Circular Interactive Crop Viewport -->
+            <div
+                id="crop-viewport"
+                class="w-56 h-56 rounded-full overflow-hidden border-4 border-pink-400 shadow-inner bg-slate-100 relative touch-none cursor-grab active:cursor-grabbing mb-4"
+            >
+                <canvas id="crop-preview-canvas" width="224" height="224" class="w-full h-full block"></canvas>
+            </div>
+
+            <!-- Zoom Slider -->
+            <div class="w-full flex items-center gap-3 px-2 mb-5">
+                <span class="text-sm font-bold text-slate-500">1x</span>
+                <input
+                    type="range"
+                    id="crop-zoom-slider"
+                    min="1"
+                    max="3"
+                    step="0.02"
+                    value="1"
+                    aria-label="Zoom level"
+                    class="w-full accent-pink-500 cursor-pointer"
+                >
+                <span class="text-sm font-bold text-slate-500">3x</span>
+            </div>
+
+            <div class="flex gap-3 w-full">
+                <button
+                    type="button"
+                    id="crop-cancel-btn"
+                    class="btn-white flex-1 py-3 rounded-full text-sm font-bold text-slate-600 border border-slate-200"
+                >
+                    Cancel
+                </button>
+                <button
+                    type="button"
+                    id="crop-save-btn"
+                    class="btn-navy flex-1 py-3 rounded-full text-sm font-bold"
+                >
+                    Save Photo
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FULLSCREEN POPUP MODAL FOR SUCCESS & ERROR (NO TAP HINT CAPTION) -->
+    <div id="full-modal-overlay" class="fixed inset-0 z-50 hidden flex flex-col items-center justify-center p-6 transition-all duration-200 cursor-pointer">
+        <div class="w-32 h-32 md:w-36 md:h-36 bg-white rounded-full flex items-center justify-center shadow-2xl mb-7">
+            <span id="full-modal-icon" class="text-6xl md:text-7xl font-bold">✖</span>
+        </div>
+
+        <h2 id="full-modal-text" class="text-3xl md:text-4xl font-bold text-center leading-snug max-w-xs drop-shadow-md">
+            WRONG!!!
+        </h2>
+    </div>
+
+    <!-- APPLICATION SCRIPT -->
+    <script id="embedded-photos-data" type="application/json">{}</script>
+    <script>
+        (function () {
+            "use strict";
+
+            let currentStage = 1;
+            let pendingNextStage = false;
+            let modalAutoCloseTimer = null;
+            let stage3PlaceholderTimers = [];
+            let stage3TypingUnlocked = false;
+            let pinataTapCount = 0;
+            const uploadedPhotoSpots = new Set();
+            const storedPhotosCache = {};
+
+            const defaultListItems = [
+                {
+                    id: "ella",
+                    text: "Ella",
+                    cardClass: "card-ella",
+                    badgeClass: "text-pink-600",
+                    photoUrls: [
+                        "https://placehold.co/120x120/fbcfe8/9d174d?text=Ella"
+                    ]
+                },
+                {
+                    id: "jackie",
+                    text: "Jackie the funniest mf in the world",
+                    cardClass: "card-jackie",
+                    badgeClass: "text-sky-600",
+                    photoUrls: [
+                        "https://placehold.co/120x120/bae6fd/0369a1?text=Jackie"
+                    ]
+                },
+                {
+                    id: "ammi-wonni",
+                    text: "Ammi & Wonni",
+                    cardClass: "card-ammi-wonni",
+                    badgeClass: "text-amber-700",
+                    photoUrls: [
+                        "https://placehold.co/120x120/fef08a/854d0e?text=Ammi",
+                        "https://placehold.co/120x120/fde68a/78350f?text=Wonni"
+                    ]
+                }
+            ];
+
+            let listItems = defaultListItems.map(item => ({
+                ...item,
+                photoUrls: [...item.photoUrls]
+            }));
+
+            // =========================================================================
+            // 1. SAFE SOUND EFFECTS (WEB AUDIO API)
+            // =========================================================================
+            function playSound(type) {
+                try {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioCtx) return;
+                    const ctx = new AudioCtx();
+                    if (ctx.state === "suspended") {
+                        ctx.resume().catch(() => {});
+                    }
+
+                    const now = ctx.currentTime;
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+
+                    if (type === "wrong") {
+                        osc.type = "sawtooth";
+                        osc.frequency.setValueAtTime(160, now);
+                        osc.frequency.linearRampToValueAtTime(100, now + 0.25);
+                        gain.gain.setValueAtTime(0.18, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+                        osc.start(now);
+                        osc.stop(now + 0.3);
+                    } else if (type === "correct") {
+                        osc.type = "sine";
+                        osc.frequency.setValueAtTime(523.25, now);
+                        osc.frequency.setValueAtTime(659.25, now + 0.08);
+                        osc.frequency.setValueAtTime(783.99, now + 0.16);
+                        gain.gain.setValueAtTime(0.18, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+                        osc.start(now);
+                        osc.stop(now + 0.35);
+                    } else if (type === "tap") {
+                        osc.type = "triangle";
+                        osc.frequency.setValueAtTime(300 + (pinataTapCount * 10), now);
+                        gain.gain.setValueAtTime(0.14, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+                        osc.start(now);
+                        osc.stop(now + 0.09);
+                    } else if (type === "fanfare") {
+                        const notes = [523.25, 659.25, 783.99, 1046.5];
+                        notes.forEach((freq, idx) => {
+                            const o = ctx.createOscillator();
+                            const g = ctx.createGain();
+                            o.type = "triangle";
+                            o.connect(g);
+                            g.connect(ctx.destination);
+                            o.frequency.setValueAtTime(freq, now + idx * 0.1);
+                            g.gain.setValueAtTime(0.18, now + idx * 0.1);
+                            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.1 + 0.35);
+                            o.start(now + idx * 0.1);
+                            o.stop(now + idx * 0.1 + 0.35);
+                        });
+                    }
+                } catch (err) {
+                    // Ignore audio restriction errors
+                }
+            }
+
+            // =========================================================================
+            // 2. FULLSCREEN POPUP MODAL (NO TAP HINT CAPTION)
+            // =========================================================================
+            function showPopup(isSuccess, messageText, advanceAfter = false) {
+                try {
+                    const overlay = document.getElementById("full-modal-overlay");
+                    const icon = document.getElementById("full-modal-icon");
+                    const text = document.getElementById("full-modal-text");
+
+                    if (modalAutoCloseTimer) {
+                        clearTimeout(modalAutoCloseTimer);
+                        modalAutoCloseTimer = null;
+                    }
+
+                    pendingNextStage = advanceAfter;
+
+                    if (isSuccess) {
+                        overlay.style.backgroundColor = "rgba(220, 252, 231, 0.96)";
+                        icon.textContent = "✔";
+                        icon.className = "text-6xl md:text-7xl font-bold text-green-600";
+                        text.textContent = messageText;
+                        text.className = "text-3xl md:text-4xl font-bold text-center leading-snug max-w-xs text-green-600";
+                        playSound("correct");
+                    } else {
+                        overlay.style.backgroundColor = "rgba(254, 226, 226, 0.96)";
+                        icon.textContent = "✖";
+                        icon.className = "text-6xl md:text-7xl font-bold text-red-600";
+                        text.textContent = messageText;
+                        text.className = "text-3xl md:text-4xl font-bold text-center leading-snug max-w-xs text-red-600";
+                        playSound("wrong");
+                    }
+
+                    overlay.classList.remove("hidden");
+
+                    if (advanceAfter) {
+                        modalAutoCloseTimer = setTimeout(() => {
+                            closePopup();
+                        }, 1300);
+                    }
+                } catch (err) {
+                    if (advanceAfter) {
+                        goToStage(currentStage + 1);
+                    }
+                }
+            }
+
+            function closePopup() {
+                const overlay = document.getElementById("full-modal-overlay");
+                if (!overlay || overlay.classList.contains("hidden")) return;
+
+                overlay.classList.add("hidden");
+                if (modalAutoCloseTimer) {
+                    clearTimeout(modalAutoCloseTimer);
+                    modalAutoCloseTimer = null;
+                }
+
+                if (pendingNextStage) {
+                    pendingNextStage = false;
+                    goToStage(currentStage + 1);
+                }
+            }
+
+            // =========================================================================
+            // 3. STAGE NAVIGATION
+            // =========================================================================
+            function clearStage3Timers() {
+                stage3PlaceholderTimers.forEach(id => clearTimeout(id));
+                stage3PlaceholderTimers = [];
+            }
+
+            function goToStage(stageNum) {
+                clearStage3Timers();
+                const sections = document.querySelectorAll(".stage-section");
+                sections.forEach(sec => sec.classList.add("hidden"));
+
+                const target = document.getElementById(`stage-${stageNum}`);
+                if (target) {
+                    target.classList.remove("hidden");
+                    currentStage = stageNum;
+                }
+
+                if (stageNum === 1) {
+                    const pwInput = document.getElementById("password-input");
+                    if (pwInput) {
+                        pwInput.disabled = false;
+                        pwInput.readOnly = false;
+                        setTimeout(() => pwInput.focus(), 50);
+                    }
+                } else if (stageNum === 3) {
+                    stage3TypingUnlocked = false;
+                    const voiceLayer = document.getElementById("stage3-layer-voice");
+                    const typingLayer = document.getElementById("stage3-layer-typing");
+                    const voiceCaption = document.getElementById("name-voice-caption");
+                    const nameInput = document.getElementById("name-input");
+                    const submitBtn = document.getElementById("stage3-submit-btn");
+                    const feedback = document.getElementById("stage3-feedback");
+
+                    if (feedback) feedback.textContent = "";
+
+                    // Layer A (Voice) immediately visible; Layer B (Typing) hidden in exact final positions
+                    if (voiceLayer) voiceLayer.classList.remove("is-faded-out");
+                    if (typingLayer) typingLayer.classList.remove("is-visible");
+
+                    if (nameInput) {
+                        nameInput.value = "";
+                        nameInput.disabled = true;
+                        nameInput.placeholder = "pls type";
+                    }
+
+                    if (submitBtn) {
+                        submitBtn.disabled = true;
+                    }
+
+                    if (voiceCaption) {
+                        voiceCaption.textContent = "(speak clearly into mic - voice activated)";
+                    }
+
+                    const timer1 = setTimeout(() => {
+                        if (voiceCaption) {
+                            voiceCaption.textContent = "haha dumbass";
+                        }
+                    }, 6000);
+
+                    const timer2 = setTimeout(() => {
+                        stage3TypingUnlocked = true;
+                        if (voiceLayer) {
+                            voiceLayer.classList.add("is-faded-out");
+                        }
+                        if (typingLayer) {
+                            typingLayer.classList.add("is-visible");
+                        }
+                        if (nameInput) {
+                            nameInput.disabled = false;
+                            setTimeout(() => {
+                                try { nameInput.focus(); } catch (err) {}
+                            }, 300);
+                        }
+                        if (submitBtn) {
+                            submitBtn.disabled = false;
+                        }
+                    }, 10000);
+
+                    stage3PlaceholderTimers.push(timer1, timer2);
+                } else if (stageNum === 4) {
+                    renderStage4List();
+                } else if (stageNum === 7) {
+                    playSound("fanfare");
+                    launchFireworks(3500);
+                }
+            }
+
+            // =========================================================================
+            // 4. STAGE 1: PASSWORD CHECK (0412)
+            // =========================================================================
+            function handleStage1Check() {
+                const input = document.getElementById("password-input");
+                if (!input) return;
+
+                const val = String(input.value || "").trim();
+                if (val === "0412") {
+                    playSound("correct");
+                    goToStage(2);
+                } else {
+                    input.classList.remove("animate-shake");
+                    void input.offsetWidth;
+                    input.classList.add("animate-shake");
+                    showPopup(false, "WRONG!!!", false);
+                }
+            }
+
+            // =========================================================================
+            // 5. STAGE 2: BURRRDAY CHECK
+            // =========================================================================
+            function handleStage2No() {
+                playSound("wrong");
+                const container = document.getElementById("stage2-feedback");
+                const badge = document.createElement("span");
+                badge.textContent = "access denied soz";
+                badge.className = "inline-block bg-white text-rose-600 font-bold py-1.5 px-4 rounded-full shadow-sm text-base animate-pop";
+                container.appendChild(badge);
+            }
+
+            // =========================================================================
+            // 6. STAGE 3: NAME CHECK
+            // =========================================================================
+            function handleStage3Check() {
+                if (!stage3TypingUnlocked) return;
+
+                const input = document.getElementById("name-input");
+                const feedback = document.getElementById("stage3-feedback");
+                const raw = String(input.value || "").trim().toLowerCase();
+
+                if (raw === "baby") {
+                    feedback.textContent = "";
+                    playSound("correct");
+                    goToStage(4);
+                } else if (raw === "ella") {
+                    playSound("wrong");
+                    feedback.textContent = "not quite";
+                    input.classList.remove("animate-shake");
+                    void input.offsetWidth;
+                    input.classList.add("animate-shake");
+                } else {
+                    playSound("wrong");
+                    feedback.textContent = "WRONG!!!";
+                    input.classList.remove("animate-shake");
+                    void input.offsetWidth;
+                    input.classList.add("animate-shake");
+                }
+            }
+
+            // =========================================================================
+            // 7. PERSISTENT PHOTO STORAGE + AUTO-COMPRESSION + HTML FILE EXPORT
+            // =========================================================================
+            const DB_NAME = "BirthdayCardPhotosDB";
+            const STORE_NAME = "photos";
+
+            function compressImageFile(file, maxDim = 900, quality = 0.82) {
+                return new Promise((resolve) => {
+                    const reader = new FileReader();
+                    reader.onload = (ev) => {
+                        const img = new Image();
+                        img.onload = () => {
+                            let w = img.width;
+                            let h = img.height;
+                            if (w > maxDim || h > maxDim) {
+                                if (w > h) {
+                                    h = Math.round((h * maxDim) / w);
+                                    w = maxDim;
+                                } else {
+                                    w = Math.round((w * maxDim) / h);
+                                    h = maxDim;
+                                }
+                            }
+                            const canvas = document.createElement("canvas");
+                            canvas.width = w;
+                            canvas.height = h;
+                            const ctx = canvas.getContext("2d");
+                            ctx.drawImage(img, 0, 0, w, h);
+                            resolve(canvas.toDataURL("image/jpeg", quality));
+                        };
+                        img.onerror = () => resolve(ev.target.result);
+                        img.src = ev.target.result;
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            function openPhotoDB() {
+                return new Promise((resolve) => {
+                    try {
+                        if (!window.indexedDB) {
+                            resolve(null);
+                            return;
+                        }
+                        let settled = false;
+                        const guard = setTimeout(() => {
+                            if (!settled) {
+                                settled = true;
+                                resolve(null);
+                            }
+                        }, 1200);
+
+                        const req = indexedDB.open(DB_NAME, 1);
+                        req.onupgradeneeded = (e) => {
+                            try {
+                                const db = e.target.result;
+                                if (!db.objectStoreNames.contains(STORE_NAME)) {
+                                    db.createObjectStore(STORE_NAME);
+                                }
+                            } catch (err) {}
+                        };
+                        req.onsuccess = (e) => {
+                            if (!settled) {
+                                settled = true;
+                                clearTimeout(guard);
+                                resolve(e.target.result);
+                            }
+                        };
+                        req.onerror = () => {
+                            if (!settled) {
+                                settled = true;
+                                clearTimeout(guard);
+                                resolve(null);
+                            }
+                        };
+                        req.onblocked = () => {
+                            if (!settled) {
+                                settled = true;
+                                clearTimeout(guard);
+                                resolve(null);
+                            }
+                        };
+                    } catch (err) {
+                        resolve(null);
+                    }
+                });
+            }
+
+            function lockStage5Upload() {
+                uploadedPhotoSpots.add("stage5_main");
+                const uploadLabel = document.getElementById("photo-upload-label");
+                const uploadInput = document.getElementById("photo-upload");
+                if (uploadLabel) uploadLabel.remove();
+                if (uploadInput) uploadInput.remove();
+            }
+
+            function lockStage8Upload() {
+                uploadedPhotoSpots.add("stage8_main");
+                const uploadLabel = document.getElementById("stage8-photo-upload-label");
+                const uploadInput = document.getElementById("stage8-photo-upload");
+                if (uploadLabel) uploadLabel.remove();
+                if (uploadInput) uploadInput.remove();
+            }
+
+            async function saveStoredPhoto(key, dataUrl) {
+                uploadedPhotoSpots.add(key);
+                storedPhotosCache[key] = dataUrl;
+
+                try {
+                    const embeddedEl = document.getElementById("embedded-photos-data");
+                    if (embeddedEl) {
+                        embeddedEl.textContent = JSON.stringify(storedPhotosCache);
+                    }
+                } catch (e) {}
+
+                try {
+                    if (window.localStorage) {
+                        localStorage.setItem(`bday_photo_${key}`, dataUrl);
+                    }
+                } catch (e) {}
+
+                try {
+                    const db = await openPhotoDB();
+                    if (!db) return;
+                    const tx = db.transaction(STORE_NAME, "readwrite");
+                    tx.objectStore(STORE_NAME).put(dataUrl, key);
+                } catch (err) {}
+            }
+
+            async function loadAllStoredPhotos() {
+                const results = {};
+
+                // 1. Check embedded photos baked into the HTML file
+                try {
+                    const embeddedEl = document.getElementById("embedded-photos-data");
+                    if (embeddedEl && embeddedEl.textContent.trim()) {
+                        const parsed = JSON.parse(embeddedEl.textContent);
+                        Object.assign(results, parsed);
+                    }
+                } catch (e) {}
+
+                // 2. Check localStorage safely (can throw SecurityError on local file:// URLs)
+                try {
+                    if (window.localStorage) {
+                        for (let i = 0; i < localStorage.length; i++) {
+                            const k = localStorage.key(i);
+                            if (k && k.startsWith("bday_photo_")) {
+                                results[k.replace("bday_photo_", "")] = localStorage.getItem(k);
+                            }
+                        }
+                    }
+                } catch (e) {}
+
+                // 3. Check IndexedDB safely
+                try {
+                    const db = await openPhotoDB();
+                    if (db) {
+                        await new Promise((resolve) => {
+                            try {
+                                const tx = db.transaction(STORE_NAME, "readonly");
+                                const store = tx.objectStore(STORE_NAME);
+                                const cursorReq = store.openCursor();
+                                cursorReq.onsuccess = (e) => {
+                                    const cursor = e.target.result;
+                                    if (cursor) {
+                                        results[cursor.key] = cursor.value;
+                                        cursor.continue();
+                                    } else {
+                                        resolve();
+                                    }
+                                };
+                                cursorReq.onerror = () => resolve();
+                            } catch (innerErr) {
+                                resolve();
+                            }
+                        });
+                    }
+                } catch (err) {}
+
+                Object.assign(storedPhotosCache, results);
+
+                listItems.forEach((item) => {
+                    item.photoUrls.forEach((_, pIdx) => {
+                        const spotKey = `rank_${item.id}_${pIdx}`;
+                        const saved = results[spotKey];
+                        if (saved) {
+                            item.photoUrls[pIdx] = saved;
+                            uploadedPhotoSpots.add(spotKey);
+                        }
+                    });
+                });
+
+                if (results["stage5_main"]) {
+                    const preview = document.getElementById("photo-preview");
+                    if (preview) {
+                        preview.src = results["stage5_main"];
+                    }
+                    lockStage5Upload();
+                }
+
+                if (results["stage8_main"]) {
+                    const stage8Preview = document.getElementById("stage8-photo-preview");
+                    if (stage8Preview) {
+                        stage8Preview.src = results["stage8_main"];
+                    }
+                    lockStage8Upload();
+                }
+
+                if (currentStage === 4) {
+                    renderStage4List();
+                }
+            }
+
+            // =========================================================================
+            // 8. CIRCULAR ZOOM & CROPPER FOR DISPLAY PICTURES
+            // =========================================================================
+            let cropState = {
+                img: null,
+                itemId: null,
+                photoIndex: 0,
+                zoom: 1,
+                offsetX: 0,
+                offsetY: 0,
+                isDragging: false,
+                startX: 0,
+                startY: 0
+            };
+
+            function openCropModal(file, itemId, photoIndex) {
+                const spotKey = `rank_${itemId}_${photoIndex}`;
+                if (uploadedPhotoSpots.has(spotKey)) return;
+
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        cropState.img = img;
+                        cropState.itemId = itemId;
+                        cropState.photoIndex = photoIndex;
+                        cropState.zoom = 1;
+                        cropState.offsetX = 0;
+                        cropState.offsetY = 0;
+
+                        const slider = document.getElementById("crop-zoom-slider");
+                        if (slider) slider.value = "1";
+
+                        const modal = document.getElementById("crop-modal-overlay");
+                        if (modal) modal.classList.remove("hidden");
+
+                        drawCropPreview();
+                    };
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+
+            function drawCropPreview() {
+                const canvas = document.getElementById("crop-preview-canvas");
+                if (!canvas || !cropState.img) return;
+                const ctx = canvas.getContext("2d");
+                const size = canvas.width;
+                const img = cropState.img;
+
+                ctx.clearRect(0, 0, size, size);
+
+                const baseScale = Math.max(size / img.width, size / img.height);
+                const scale = baseScale * cropState.zoom;
+                const drawW = img.width * scale;
+                const drawH = img.height * scale;
+
+                const maxOffsetX = Math.max(0, (drawW - size) / 2);
+                const maxOffsetY = Math.max(0, (drawH - size) / 2);
+                cropState.offsetX = Math.max(-maxOffsetX, Math.min(maxOffsetX, cropState.offsetX));
+                cropState.offsetY = Math.max(-maxOffsetY, Math.min(maxOffsetY, cropState.offsetY));
+
+                const drawX = (size - drawW) / 2 + cropState.offsetX;
+                const drawY = (size - drawH) / 2 + cropState.offsetY;
+
+                ctx.drawImage(img, drawX, drawY, drawW, drawH);
+            }
+
+            function bindCropModalEvents() {
+                const viewport = document.getElementById("crop-viewport");
+                const slider = document.getElementById("crop-zoom-slider");
+                const cancelBtn = document.getElementById("crop-cancel-btn");
+                const saveBtn = document.getElementById("crop-save-btn");
+                const modal = document.getElementById("crop-modal-overlay");
+
+                if (slider) {
+                    slider.addEventListener("input", () => {
+                        cropState.zoom = parseFloat(slider.value) || 1;
+                        drawCropPreview();
+                    });
+                }
+
+                if (viewport) {
+                    viewport.addEventListener("pointerdown", (e) => {
+                        cropState.isDragging = true;
+                        cropState.startX = e.clientX - cropState.offsetX;
+                        cropState.startY = e.clientY - cropState.offsetY;
+                        try { viewport.setPointerCapture(e.pointerId); } catch (err) {}
+                    });
+
+                    viewport.addEventListener("pointermove", (e) => {
+                        if (!cropState.isDragging) return;
+                        cropState.offsetX = e.clientX - cropState.startX;
+                        cropState.offsetY = e.clientY - cropState.startY;
+                        drawCropPreview();
+                    });
+
+                    const endDrag = () => { cropState.isDragging = false; };
+                    viewport.addEventListener("pointerup", endDrag);
+                    viewport.addEventListener("pointercancel", endDrag);
+                }
+
+                if (cancelBtn) {
+                    cancelBtn.addEventListener("click", () => {
+                        if (modal) modal.classList.add("hidden");
+                        cropState.img = null;
+                    });
+                }
+
+                if (saveBtn) {
+                    saveBtn.addEventListener("click", () => {
+                        const canvas = document.getElementById("crop-preview-canvas");
+                        if (!canvas || !cropState.itemId) return;
+
+                        const croppedDataUrl = canvas.toDataURL("image/jpeg", 0.85);
+                        const targetItem = listItems.find(it => it.id === cropState.itemId);
+                        if (targetItem && targetItem.photoUrls[cropState.photoIndex] !== undefined) {
+                            targetItem.photoUrls[cropState.photoIndex] = croppedDataUrl;
+                            saveStoredPhoto(`rank_${cropState.itemId}_${cropState.photoIndex}`, croppedDataUrl);
+                            renderStage4List();
+                        }
+
+                        if (modal) modal.classList.add("hidden");
+                        cropState.img = null;
+                    });
+                }
+            }
+
+            // =========================================================================
+            // 9. STAGE 4: PRESS-AND-HOLD DRAG REORDER WITH FIXED ITEM COLORS
+            // =========================================================================
+            function renderStage4List() {
+                const list = document.getElementById("reorder-list");
+                if (!list) return;
+                list.innerHTML = "";
+
+                listItems.forEach((item, index) => {
+                    const li = document.createElement("li");
+                    li.className = `draggable-item ${item.cardClass} rounded-2xl p-3.5 flex items-center gap-2.5 select-none`;
+                    li.dataset.id = item.id;
+
+                    const rankSpan = document.createElement("span");
+                    rankSpan.className = `rank-badge text-lg font-bold ${item.badgeClass} w-5 text-center shrink-0`;
+                    rankSpan.textContent = index + 1;
+
+                    const avatarsWrapper = document.createElement("div");
+                    avatarsWrapper.className = "flex items-center gap-1.5 shrink-0";
+
+                    item.photoUrls.forEach((url, photoIdx) => {
+                        const spotKey = `rank_${item.id}_${photoIdx}`;
+                        const isUploaded = uploadedPhotoSpots.has(spotKey);
+
+                        const avatarImg = document.createElement("img");
+                        avatarImg.src = url;
+                        avatarImg.alt = item.text;
+                        avatarImg.className = "w-full h-full object-cover pointer-events-none";
+
+                        if (isUploaded) {
+                            const lockedAvatar = document.createElement("div");
+                            lockedAvatar.className = "w-11 h-11 rounded-full overflow-hidden border-2 border-white shadow-sm shrink-0 bg-white relative block";
+                            lockedAvatar.appendChild(avatarImg);
+                            avatarsWrapper.appendChild(lockedAvatar);
+                        } else {
+                            const avatarLabel = document.createElement("label");
+                            avatarLabel.className = "w-11 h-11 rounded-full overflow-hidden border-2 border-white shadow-sm shrink-0 bg-white cursor-pointer relative block";
+                            avatarLabel.title = "Tap to upload, zoom & crop photo";
+
+                            const fileInput = document.createElement("input");
+                            fileInput.type = "file";
+                            fileInput.accept = "image/*";
+                            fileInput.className = "hidden";
+                            fileInput.addEventListener("change", (ev) => {
+                                const file = ev.target.files && ev.target.files[0];
+                                if (file) {
+                                    openCropModal(file, item.id, photoIdx);
+                                    fileInput.value = "";
+                                }
+                            });
+
+                            avatarLabel.appendChild(avatarImg);
+                            avatarLabel.appendChild(fileInput);
+                            avatarsWrapper.appendChild(avatarLabel);
+                        }
+                    });
+
+                    const textSpan = document.createElement("span");
+                    textSpan.className = "flex-1 font-bold text-slate-800 text-xs sm:text-sm leading-snug pr-1";
+                    textSpan.textContent = item.text;
+
+                    const dragHandle = document.createElement("button");
+                    dragHandle.type = "button";
+                    dragHandle.ariaLabel = "Press and hold to drag";
+                    dragHandle.className = "drag-handle w-11 h-11 rounded-xl bg-white/90 hover:bg-white shadow-sm border border-slate-200 flex items-center justify-center text-slate-600 text-2xl font-bold shrink-0";
+                    dragHandle.innerHTML = "&#8801;";
+
+                    li.appendChild(rankSpan);
+                    li.appendChild(avatarsWrapper);
+                    li.appendChild(textSpan);
+                    li.appendChild(dragHandle);
+                    list.appendChild(li);
+
+                    attachPointerDrag(li, dragHandle);
+                });
+            }
+
+            function syncListStateFromDOM() {
+                const list = document.getElementById("reorder-list");
+                const rows = Array.from(list.querySelectorAll("li"));
+                const updatedOrder = [];
+
+                rows.forEach((row, idx) => {
+                    const found = listItems.find(it => it.id === row.dataset.id);
+                    if (found) updatedOrder.push(found);
+
+                    const badge = row.querySelector(".rank-badge");
+                    if (badge) {
+                        badge.textContent = idx + 1;
+                    }
+                });
+
+                if (updatedOrder.length === listItems.length) {
+                    listItems = updatedOrder;
+                }
+            }
+
+            function attachPointerDrag(li, handle) {
+                let isDragging = false;
+                let startY = 0;
+
+                const onPointerMove = (e) => {
+                    if (!isDragging) return;
+                    if (e.cancelable) e.preventDefault();
+
+                    const currentY = e.clientY;
+                    const deltaY = currentY - startY;
+                    li.style.transform = `translateY(${deltaY}px) scale(1.03)`;
+
+                    const list = document.getElementById("reorder-list");
+                    const siblings = Array.from(list.querySelectorAll("li:not(.dragging-active)"));
+
+                    for (const sibling of siblings) {
+                        const rect = sibling.getBoundingClientRect();
+                        const midY = rect.top + rect.height / 2;
+
+                        if (currentY < midY && li.compareDocumentPosition(sibling) & Node.DOCUMENT_POSITION_PRECEDING) {
+                            list.insertBefore(li, sibling);
+                            startY = currentY;
+                            li.style.transform = "translateY(0px) scale(1.03)";
+                            syncListStateFromDOM();
+                            break;
+                        } else if (currentY > midY && li.compareDocumentPosition(sibling) & Node.DOCUMENT_POSITION_FOLLOWING) {
+                            list.insertBefore(sibling, li);
+                            startY = currentY;
+                            li.style.transform = "translateY(0px) scale(1.03)";
+                            syncListStateFromDOM();
+                            break;
+                        }
+                    }
+                };
+
+                const onPointerUp = (e) => {
+                    if (!isDragging) return;
+                    isDragging = false;
+                    li.classList.remove("dragging-active");
+                    li.style.transform = "";
+                    try { handle.releasePointerCapture(e.pointerId); } catch (err) {}
+                    window.removeEventListener("pointermove", onPointerMove);
+                    window.removeEventListener("pointerup", onPointerUp);
+                    window.removeEventListener("pointercancel", onPointerUp);
+                    syncListStateFromDOM();
+                };
+
+                handle.addEventListener("pointerdown", (e) => {
+                    e.preventDefault();
+                    isDragging = true;
+                    startY = e.clientY;
+                    li.classList.add("dragging-active");
+                    li.style.transform = "scale(1.03)";
+                    try { handle.setPointerCapture(e.pointerId); } catch (err) {}
+                    window.addEventListener("pointermove", onPointerMove, { passive: false });
+                    window.addEventListener("pointerup", onPointerUp);
+                    window.addEventListener("pointercancel", onPointerUp);
+                });
+            }
+
+            function handleStage4Check() {
+                const isCorrect =
+                    listItems[0].id === "jackie" &&
+                    listItems[1].id === "ella" &&
+                    listItems[2].id === "ammi-wonni";
+
+                if (isCorrect) {
+                    showPopup(true, "duh", true);
+                } else {
+                    showPopup(false, "I thought u were smart", false);
+                }
+            }
+
+            // =========================================================================
+            // 10. STAGE 6: PIÑATA 50-TAP CHALLENGE (NO BOOM OR EMOJI AFTER COUNTDOWN)
+            // =========================================================================
+            function handlePinataTap() {
+                if (pinataTapCount >= 50) return;
+
+                pinataTapCount++;
+                playSound("tap");
+
+                const emoji = document.getElementById("pinata-emoji");
+                const feedback = document.getElementById("pinata-feedback");
+
+                if (emoji) {
+                    emoji.classList.remove("animate-pinata");
+                    void emoji.offsetWidth;
+                    emoji.classList.add("animate-pinata");
+                }
+
+                spawnFloatingHeart();
+
+                const remaining = 50 - pinataTapCount;
+
+                if (remaining === 0) {
+                    feedback.textContent = "";
+                    goToStage(7);
+                    return;
+                }
+
+                if (remaining <= 5) {
+                    feedback.textContent = `${remaining} more taps to go!`;
+                    feedback.className = "min-h-[44px] flex items-center justify-center font-bold text-2xl text-green-600 animate-pop";
+                } else if (pinataTapCount >= 20) {
+                    feedback.textContent = "yawn bro 😴";
+                    feedback.className = "min-h-[44px] flex items-center justify-center font-bold text-xl text-red-600";
+                } else if (pinataTapCount >= 10) {
+                    feedback.textContent = "MORE SPEED!!!!";
+                    feedback.className = "min-h-[44px] flex items-center justify-center font-bold text-2xl text-red-600";
+                } else if (pinataTapCount >= 1) {
+                    feedback.textContent = "faster!!";
+                    feedback.className = "min-h-[44px] flex items-center justify-center font-bold text-xl text-red-600";
+                }
+            }
+
+            function spawnFloatingHeart() {
+                const container = document.getElementById("heart-effects-container");
+                if (!container) return;
+
+                const symbols = ["💖", "💕", "💗", "✨", "💓"];
+                const el = document.createElement("span");
+                el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                el.className = "absolute text-2xl pointer-events-none select-none";
+                el.style.left = `${20 + Math.random() * 60}%`;
+                el.style.top = `${20 + Math.random() * 40}%`;
+                el.style.animation = "heartFloat 0.65s ease-out forwards";
+
+                container.appendChild(el);
+                setTimeout(() => {
+                    if (el.parentNode) el.parentNode.removeChild(el);
+                }, 650);
+            }
+
+            // =========================================================================
+            // 11. STAGE 7: ANIMATED FIREWORKS SHOW
+            // =========================================================================
+            let fireworksAnimId = null;
+
+            function launchFireworks(durationMs = 3500) {
+                const canvas = document.getElementById("fireworks-canvas");
+                if (!canvas) return;
+                const ctx = canvas.getContext("2d");
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                canvas.classList.remove("hidden");
+
+                if (fireworksAnimId) {
+                    cancelAnimationFrame(fireworksAnimId);
+                }
+
+                const colors = ["#ff2a85", "#facc15", "#38bdf8", "#a855f7", "#34d399", "#fb7185", "#ffffff"];
+                const rockets = [];
+                const sparks = [];
+                const startTime = Date.now();
+                let lastLaunch = 0;
+
+                function spawnRocket() {
+                    rockets.push({
+                        x: canvas.width * (0.15 + Math.random() * 0.7),
+                        y: canvas.height,
+                        vx: (Math.random() - 0.5) * 2.5,
+                        vy: -(9 + Math.random() * 4.5),
+                        targetY: canvas.height * (0.15 + Math.random() * 0.35),
+                        color: colors[Math.floor(Math.random() * colors.length)]
+                    });
+                }
+
+                function explode(x, y, color) {
+                    const count = 48;
+                    for (let i = 0; i < count; i++) {
+                        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.15;
+                        const speed = 1.8 + Math.random() * 5.2;
+                        sparks.push({
+                            x,
+                            y,
+                            vx: Math.cos(angle) * speed,
+                            vy: Math.sin(angle) * speed,
+                            alpha: 1,
+                            decay: 0.014 + Math.random() * 0.015,
+                            radius: 2.2 + Math.random() * 2,
+                            color
+                        });
+                    }
+                }
+
+                spawnRocket();
+
+                function renderFireworks() {
+                    const now = Date.now();
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                    if (now - startTime < durationMs && now - lastLaunch > 360) {
+                        spawnRocket();
+                        lastLaunch = now;
+                    }
+
+                    for (let i = rockets.length - 1; i >= 0; i--) {
+                        const r = rockets[i];
+                        r.x += r.vx;
+                        r.y += r.vy;
+                        r.vy += 0.12;
+
+                        ctx.beginPath();
+                        ctx.arc(r.x, r.y, 3.2, 0, Math.PI * 2);
+                        ctx.fillStyle = r.color;
+                        ctx.fill();
+
+                        if (r.y <= r.targetY || r.vy >= 0) {
+                            explode(r.x, r.y, r.color);
+                            rockets.splice(i, 1);
+                        }
+                    }
+
+                    for (let i = sparks.length - 1; i >= 0; i--) {
+                        const s = sparks[i];
+                        s.x += s.vx;
+                        s.y += s.vy;
+                        s.vy += 0.06;
+                        s.vx *= 0.985;
+                        s.vy *= 0.985;
+                        s.alpha -= s.decay;
+
+                        if (s.alpha <= 0) {
+                            sparks.splice(i, 1);
+                            continue;
+                        }
+
+                        ctx.save();
+                        ctx.globalAlpha = s.alpha;
+                        ctx.beginPath();
+                        ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+                        ctx.fillStyle = s.color;
+                        ctx.fill();
+                        ctx.restore();
+                    }
+
+                    if (now - startTime < durationMs || rockets.length > 0 || sparks.length > 0) {
+                        fireworksAnimId = requestAnimationFrame(renderFireworks);
+                    } else {
+                        canvas.classList.add("hidden");
+                    }
+                }
+
+                renderFireworks();
+            }
+
+            // =========================================================================
+            // 12. BIND ALL LISTENERS IMMEDIATELY ON LOAD
+            // =========================================================================
+            function initApp() {
+                // Stage 1: Password form, input & Unlock button bound immediately
+                const stage1Form = document.getElementById("stage1-form");
+                const pwInput = document.getElementById("password-input");
+                const unlockBtn = document.getElementById("unlock-btn");
+
+                if (stage1Form) {
+                    stage1Form.addEventListener("submit", (e) => {
+                        e.preventDefault();
+                        handleStage1Check();
+                    });
+                }
+
+                if (pwInput) {
+                    pwInput.disabled = false;
+                    pwInput.readOnly = false;
+                    pwInput.addEventListener("keydown", (e) => {
+                        if (e.key === "Enter" || e.keyCode === 13) {
+                            e.preventDefault();
+                            handleStage1Check();
+                        }
+                    });
+                    setTimeout(() => {
+                        try { pwInput.focus(); } catch (e) {}
+                    }, 50);
+                }
+
+                if (unlockBtn) {
+                    unlockBtn.addEventListener("click", (e) => {
+                        e.preventDefault();
+                        handleStage1Check();
+                    });
+                }
+
+                // Stage 2
+                const s2Yes = document.getElementById("stage2-yes-btn");
+                const s2No = document.getElementById("stage2-no-btn");
+                if (s2Yes) s2Yes.addEventListener("click", () => { playSound("correct"); goToStage(3); });
+                if (s2No) s2No.addEventListener("click", handleStage2No);
+
+                // Stage 3
+                const nameInput = document.getElementById("name-input");
+                const s3Btn = document.getElementById("stage3-submit-btn");
+                if (s3Btn) s3Btn.addEventListener("click", handleStage3Check);
+                if (nameInput) {
+                    nameInput.addEventListener("keydown", (e) => {
+                        if (e.key === "Enter" || e.keyCode === 13) {
+                            e.preventDefault();
+                            handleStage3Check();
+                        }
+                    });
+                }
+
+                // Stage 4
+                const s4Check = document.getElementById("stage4-check-btn");
+                if (s4Check) s4Check.addEventListener("click", handleStage4Check);
+
+                // Stage 5
+                const photoUpload = document.getElementById("photo-upload");
+                const s5Next = document.getElementById("stage5-next-btn");
+                if (photoUpload) {
+                    photoUpload.addEventListener("change", async (e) => {
+                        if (uploadedPhotoSpots.has("stage5_main")) return;
+                        const file = e.target.files && e.target.files[0];
+                        if (!file) return;
+                        const dataUrl = await compressImageFile(file, 900, 0.82);
+                        const preview = document.getElementById("photo-preview");
+                        if (preview) preview.src = dataUrl;
+                        await saveStoredPhoto("stage5_main", dataUrl);
+                        lockStage5Upload();
+                    });
+                }
+                if (s5Next) s5Next.addEventListener("click", () => { playSound("correct"); goToStage(6); });
+
+                // Stage 6
+                const pinataBtn = document.getElementById("pinata-btn");
+                if (pinataBtn) pinataBtn.addEventListener("click", handlePinataTap);
+
+                // Stage 7
+                const s7Fireworks = document.getElementById("stage7-fireworks-btn");
+                if (s7Fireworks) s7Fireworks.addEventListener("click", () => {
+                    playSound("fanfare");
+                    launchFireworks(3500);
+                });
+
+                const s7NextStage8 = document.getElementById("stage7-next-stage8-btn");
+                if (s7NextStage8) s7NextStage8.addEventListener("click", () => {
+                    playSound("correct");
+                    goToStage(8);
+                });
+
+                // Stage 8
+                const stage8PhotoUpload = document.getElementById("stage8-photo-upload");
+                if (stage8PhotoUpload) {
+                    stage8PhotoUpload.addEventListener("change", async (e) => {
+                        if (uploadedPhotoSpots.has("stage8_main")) return;
+                        const file = e.target.files && e.target.files[0];
+                        if (!file) return;
+                        const dataUrl = await compressImageFile(file, 900, 0.82);
+                        const preview = document.getElementById("stage8-photo-preview");
+                        if (preview) preview.src = dataUrl;
+                        await saveStoredPhoto("stage8_main", dataUrl);
+                        lockStage8Upload();
+                    });
+                }
+
+                const s8BackBtn = document.getElementById("stage8-back-btn");
+                if (s8BackBtn) s8BackBtn.addEventListener("click", () => {
+                    goToStage(7);
+                });
+
+                // Popup dismiss on tap
+                const modalOverlay = document.getElementById("full-modal-overlay");
+                if (modalOverlay) modalOverlay.addEventListener("click", closePopup);
+
+                // Crop modal bindings
+                bindCropModalEvents();
+
+                // Load saved photos asynchronously without ever blocking UI interaction
+                loadAllStoredPhotos().catch(() => {});
+            }
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", initApp);
+            } else {
+                initApp();
+            }
+        })();
+    </script>
+</body>
+</html>
